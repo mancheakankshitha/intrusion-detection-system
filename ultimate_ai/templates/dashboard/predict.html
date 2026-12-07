@@ -1,0 +1,154 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block content %}
+
+<h3 class="mb-4">🚨 Network Intrusion Detection System</h3>
+
+<div class="card p-4 shadow">
+
+<form method="post">
+    {% csrf_token %}
+
+```
+<div class="row">
+
+    <!-- Numeric Inputs -->
+    <div class="col-md-3">
+        <label>Duration</label>
+        <input type="number" step="any" name="duration" class="form-control" required>
+    </div>
+
+    <div class="col-md-3">
+        <label>Source Bytes</label>
+        <input type="number" step="any" name="src_bytes" class="form-control" required>
+    </div>
+
+    <div class="col-md-3">
+        <label>Destination Bytes</label>
+        <input type="number" step="any" name="dst_bytes" class="form-control" required>
+    </div>
+
+    <div class="col-md-3">
+        <label>Count</label>
+        <input type="number" step="any" name="count" class="form-control" required>
+    </div>
+
+    <div class="col-md-3 mt-3">
+        <label>Service Count</label>
+        <input type="number" step="any" name="srv_count" class="form-control" required>
+    </div>
+
+    <div class="col-md-3 mt-3">
+        <label>Serror Rate</label>
+        <input type="number" step="any" name="serror_rate" class="form-control" required>
+    </div>
+
+    <div class="col-md-3 mt-3">
+        <label>SRV Serror Rate</label>
+        <input type="number" step="any" name="srv_serror_rate" class="form-control" required>
+    </div>
+
+    <div class="col-md-3 mt-3">
+        <label>Same SRV Rate</label>
+        <input type="number" step="any" name="same_srv_rate" class="form-control" required>
+    </div>
+
+    <div class="col-md-3 mt-3">
+        <label>Dst Host Count</label>
+        <input type="number" step="any" name="dst_host_count" class="form-control" required>
+    </div>
+
+    <div class="col-md-3 mt-3">
+        <label>Dst Host SRV Count</label>
+        <input type="number" step="any" name="dst_host_srv_count" class="form-control" required>
+    </div>
+
+    <div class="col-md-3 mt-3">
+        <label>Dst Host Same SRV Rate</label>
+        <input type="number" step="any" name="dst_host_same_srv_rate" class="form-control" required>
+    </div>
+
+    <div class="col-md-3 mt-3">
+        <label>Dst Host Serror Rate</label>
+        <input type="number" step="any" name="dst_host_serror_rate" class="form-control" required>
+    </div>
+
+    <!-- 🔥 Missing Features (Added Fix) -->
+    <div class="col-md-3 mt-3">
+        <label>Logged In</label>
+        <input type="number" name="logged_in" class="form-control">
+    </div>
+
+    <div class="col-md-3 mt-3">
+        <label>Diff SRV Rate</label>
+        <input type="number" step="any" name="diff_srv_rate" class="form-control">
+    </div>
+
+    <div class="col-md-3 mt-3">
+        <label>Dst Host Same Src Port Rate</label>
+        <input type="number" step="any" name="dst_host_same_src_port_rate" class="form-control">
+    </div>
+
+    <div class="col-md-3 mt-3">
+        <label>Dst Host Diff SRV Rate</label>
+        <input type="number" step="any" name="dst_host_diff_srv_rate" class="form-control">
+    </div>
+
+    <!-- Categorical Inputs -->
+    <div class="col-md-4 mt-4">
+        <label>Protocol Type</label>
+        <select name="protocol_type" class="form-control" required>
+            <option value="tcp">TCP</option>
+            <option value="udp">UDP</option>
+            <option value="icmp">ICMP</option>
+        </select>
+    </div>
+
+    <div class="col-md-4 mt-4">
+        <label>Service</label>
+        <select name="service" class="form-control" required>
+            <option value="http">HTTP</option>
+            <option value="ftp">FTP</option>
+            <option value="smtp">SMTP</option>
+            <option value="domain_u">DNS</option>
+        </select>
+    </div>
+
+    <div class="col-md-4 mt-4">
+        <label>Flag</label>
+        <select name="flag" class="form-control" required>
+            <option value="SF">SF</option>
+            <option value="S0">S0</option>
+            <option value="REJ">REJ</option>
+        </select>
+    </div>
+
+</div>
+
+<button class="btn btn-primary mt-4">Run Prediction</button>
+```
+
+</form>
+
+<!-- 🔥 RESULT DISPLAY -->
+
+{% if result %}
+{% if result == "attack" %} <div class="alert alert-danger mt-4">
+🚨 Intrusion Detected: <b>{{ result }}</b> </div>
+{% else %} <div class="alert alert-success mt-4">
+✅ Normal Traffic: <b>{{ result }}</b> </div>
+{% endif %}
+{% endif %}
+
+<!-- 🔥 CONFIDENCE -->
+
+{% if confidence %}
+
+<div class="alert alert-info mt-2">
+    📊 Confidence: <b>{{ confidence }}%</b>
+</div>
+{% endif %}
+
+</div>
+
+{% endblock %}
