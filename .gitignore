@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+db.sqlite3
+ultimate_ai/media/profile_photos/*
+!ultimate_ai/media/profile_photos/default.png
+.env
